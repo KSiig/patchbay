@@ -2,7 +2,7 @@
 
 A tmux-overlay TUI for context-switching across AI sessions, worktrees, and tickets.
 
-Opinionated but configurable. Pluggable AI harnesses (Claude Code, OpenCode at launch). Pluggable ticketing (Linear at launch). Designed to offload mental decisions like "what should I switch into", "where is the PR for this", "what's the status" — so you just switch into the context and continue working.
+Opinionated but configurable. Pluggable AI harnesses (Claude Code, OpenCode at launch). Pluggable ticketing at launch. Designed to offload mental decisions like "what should I switch into", "where is the PR for this", "what's the status" — so you just switch into the context and continue working.
 
 ## Status
 
@@ -18,9 +18,28 @@ Patchbay is a tmux-overlay TUI for context-switching across AI sessions and tick
 cargo build
 ```
 
+`cargo build --release` produces four binaries:
+
+| Binary           | Crate              | Purpose                                                          |
+| ---------------- | ------------------ | ---------------------------------------------------------------- |
+| `patchbay`       | `patchbay-cli`     | Unified CLI dispatch (`patchbay daemon`, `patchbay tui`, ...)    |
+| `patchbay-daemon`| `patchbay-daemon`  | Long-running primary process — owns state, hosts the IPC server  |
+| `patchbay-tui`   | `patchbay-tui`     | Thin ratatui + crossterm frontend (never shells out to tmux)     |
+| `patchbay-core`  | (lib)              | Shared types: `TmuxSession`, `DaemonState`, IPC envelopes        |
+
+## Workspace layout
+
+```
+crates/
+  patchbay-core/      lib — shared types (no binaries)
+  patchbay-daemon/    bin — patchbay-daemon
+  patchbay-tui/       bin — patchbay-tui
+  patchbay-cli/       bin — patchbay (dispatch entry-point)
+```
+
 ## Running
 
-Not yet usable. Bootstrap only — see the M0 milestone for the first usable feature (tmux session list).
+Not yet usable. The daemon and TUI are skeletons — see the milestone issues in this repo's tracker for the in-flight work.
 
 ## License
 
